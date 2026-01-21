@@ -327,6 +327,13 @@ class LLMOrchestrator:
                         "content": tool_result_str,
                     })
 
+                # Send completed tool calls with results to frontend
+                yield json.dumps({
+                    "type": "tool_calls_complete",
+                    "tool_calls": [tc.model_dump() for tc in tool_calls_made],
+                    "conversation_id": conversation_id
+                })
+
                 # 3. Final LLM call (streaming)
                 final_response = await self.client.chat.completions.create(
                     model=settings.LLM_MODEL,
