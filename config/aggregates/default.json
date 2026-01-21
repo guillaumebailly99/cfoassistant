@@ -1,0 +1,39 @@
+{
+  "name": "Default French Aggregates",
+  "version": "1.0",
+  "aggregates": [
+    {
+      "code": "CA",
+      "name": "Chiffre d'Affaires",
+      "formula": "SUM",
+      "accounts": ["70%", "71%", "72%"]
+    },
+    {
+      "code": "ACHATS",
+      "name": "Achats Consommés",
+      "formula": "SUM",
+      "accounts": ["60%"],
+      "sign": -1
+    },
+    {
+      "code": "MB",
+      "name": "Marge Brute",
+      "formula": "CALC",
+      "expression": "CA + ACHATS"
+    },
+    {
+      "code": "PERSONNEL",
+      "name": "Charges de Personnel",
+      "formula": "SUM",
+      "accounts": ["64%"],
+      "sign": -1
+    },
+    {
+      "code": "EBITDA",
+      "name": "EBITDA",
+      "formula": "CALC",
+      "expression": "MB + PERSONNEL"
+    }
+  ]
+}
+

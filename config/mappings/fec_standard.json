@@ -1,0 +1,26 @@
+{
+  "name": "FEC Standard",
+  "description": "Standard French FEC file column mapping",
+  "version": "1.0",
+  "columns": {
+    "JournalCode": "journal_code",
+    "JournalLib": "journal_label",
+    "EcritureNum": "document_ref",
+    "EcritureDate": "operation_date",
+    "CompteNum": "account_number",
+    "CompteLib": "account_label",
+    "CompAuxNum": "aux_account_number",
+    "CompAuxLib": "aux_account_label",
+    "PieceRef": "document_ref",
+    "PieceDate": "document_date",
+    "EcritureLib": "operation_label",
+    "Debit": "debit",
+    "Credit": "credit",
+    "Devise": "currency",
+    "Montantdevise": "amount_currency"
+  },
+  "date_format": "%Y%m%d",
+  "decimal_separator": ",",
+  "encoding": "utf-8"
+}
+

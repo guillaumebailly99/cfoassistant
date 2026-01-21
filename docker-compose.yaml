@@ -1,0 +1,37 @@
+version: "3.8"
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    networks:
+      - cfo-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_PATH=/data/cfo_assistant.duckdb
+      - CONFIG_PATH=/config
+      - UPLOAD_PATH=/data/uploads
+      - CORS_ORIGINS=["http://localhost:3000"]
+    volumes:
+      - ./data:/data
+      - ./config:/config:ro
+    networks:
+      - cfo-network
+
+networks:
+  cfo-network:
+    driver: bridge
+
