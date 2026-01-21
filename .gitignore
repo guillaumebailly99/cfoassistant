@@ -7,6 +7,7 @@ data/
 .env
 .env.local
 .env.*.local
+backend/.env
 
 # Python
 __pycache__/

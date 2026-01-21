@@ -31,7 +31,10 @@ class Settings(BaseSettings):
                 path = self.BASE_DIR / self.CONFIG_PATH
         return path
 
-    model_config = {"env_file": ".env", "env_file_encoding": "utf-8"}
+    model_config = {
+        "env_file": str(Path(__file__).parent.parent / ".env"),
+        "env_file_encoding": "utf-8"
+    }
 
 
 settings = Settings()

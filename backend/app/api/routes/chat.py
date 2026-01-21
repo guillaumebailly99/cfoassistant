@@ -51,11 +51,21 @@ async def chat(
                         "event": "error",
                         "data": json.dumps({"type": "error", "message": "Request timed out after 30s"})
                     }
+                    # Ensure stream is properly closed even on timeout
+                    yield {
+                        "event": "message",
+                        "data": json.dumps({"type": "done", "conversation_id": request.conversation_id or ""})
+                    }
                 except Exception as e:
                     logger.error(f"Streaming error: {str(e)}", exc_info=True)
                     yield {
                         "event": "error",
                         "data": json.dumps({"type": "error", "message": str(e)})
+                    }
+                    # Ensure stream is properly closed even on error
+                    yield {
+                        "event": "message",
+                        "data": json.dumps({"type": "done", "conversation_id": request.conversation_id or ""})
                     }
 
             return EventSourceResponse(event_generator())
